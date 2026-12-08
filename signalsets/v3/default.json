@@ -16,6 +16,10 @@
         }}
     }
   ]},
+{ "hdr": "726", "dbg": true, "cmd": {"22": "412A"}, "freq": 1,
+  "signals": [
+    {"id": "FRS_DRIVER_WINDOW", "path": "Windows", "fmt": { "len": 16, "max": 65535, "unit": "percent" }, "name": "Driver window"}
+  ]},
 { "hdr": "726", "cmd": {"22": "7151"}, "freq": 4, "dbgfilter": { "to": 2011 },
   "signals": [
     {"id": "FRS_HIGHBEAM_STATUS", "path": "Lights", "fmt": { "len": 16, "max": 2, "unit": "offon" }, "name": "High beam status"}
@@ -139,6 +143,14 @@
   "signals": [
     {"id": "FRS_CAR_T", "path": "Engine", "fmt": { "len": 8, "max": 31.875, "div": 8, "nullmax": 31.875, "unit": "celsius" }, "name": "In car temperature"}
   ]},
+{ "hdr": "760", "rax": "768", "dbg": true, "cmd": {"22": "2034"}, "freq": 1,
+  "signals": [
+    {"id": "FRS_BRK_HYD_KPA", "path": "Brakes", "fmt": { "len": 16, "max": 30000, "mul": 333, "div": 10, "unit": "kilopascal" }, "name": "Brake fluid line hydraulic pressure"}
+  ]},
+{ "hdr": "760", "rax": "768", "dbg": true, "cmd": {"22": "2823"}, "freq": 1,
+  "signals": [
+    {"id": "FRS_BRK_PDL_PCT", "path": "Brakes", "fmt": { "len": 16, "max": 100, "min": -10, "div": 100, "sign": true, "unit": "percent" }, "name": "Brake pedal position"}
+  ]},
 { "hdr": "760", "rax": "768", "cmd": {"22": "2B00"}, "freq": 3, "dbgfilter": { "to": 2008, "years": [2010] },
   "signals": [
     {"id": "FRS_PARKING_BRAKE", "path": "Control", "fmt": { "len": 1, "max": 1, "unit": "offon" }, "name": "Focus parking brake state"}
@@ -185,6 +197,10 @@
 { "hdr": "760", "rax": "768", "cmd": {"22": "DD01"}, "freq": 5, "dbgfilter": { "to": 2012, "years": [2014, 2015, 2016] },
   "signals": [
     {"id": "FRS_ABS_ODO", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer, brake module", "suggestedMetric": "odometer"}
+  ]},
+{ "hdr": "760", "rax": "768", "dbg": true, "cmd": {"22": "F40D"}, "freq": 2,
+  "signals": [
+    {"id": "FRS_VSS_760", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
   ]},
 { "hdr": "7DF", "cmd": {"22": "1E1C"}, "freq": 5, "dbgfilter": { "to": 2007, "years": [2010, 2014, 2016] },
   "signals": [
@@ -474,6 +490,10 @@
   "signals": [
     {"id": "FRS_TRANSFER_CASE_FLUID_T", "path": "Engine", "fmt": { "len": 16, "max": 2047.9375, "min": -2048, "div": 16, "sign": true, "unit": "celsius" }, "name": "Transfer case fluid temperature"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0914"}, "freq": 1,
+  "signals": [
+    {"id": "FRS_APP1_V", "path": "Control", "fmt": { "len": 16, "max": 5, "div": 1024, "unit": "volts" }, "name": "Accelerator pedal position sensor 1 voltage"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "cmd": {"22": "091A"}, "freq": 0.25, "dbgfilter": { "to": 2007, "years": [2010, 2014] },
   "signals": [
     {"id": "FRS_ETC_ANG_DES", "path": "Engine", "fmt": { "len": 16, "max": 127.99, "div": 512, "unit": "degrees" }, "name": "Throttle angle, desired"}
@@ -565,6 +585,10 @@
   "signals": [
     {"id": "FRS_AC_P_SENS_V", "path": "Climate", "fmt": { "len": 16, "max": 5, "div": 1024, "sign": true, "unit": "volts" }, "name": "A/C compressor pressure sensor voltage"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "9859"}, "freq": 2,
+  "signals": [
+    {"id": "FRS_PTC_HTR_DUTY", "path": "Climate", "fmt": { "len": 8, "max": 100, "unit": "percent" }, "name": "Cabin PTC heater output control"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "A211"}, "freq": 1,
   "signals": [
     {"id": "FRS_4_WHL_DRIVE_ENGAGED", "path": "Tires", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "scalar" }, "name": "4 wheel drive engaged"}
@@ -576,6 +600,10 @@
 { "hdr": "7E0", "rax": "7E8", "fcm1": true, "cmd": {"22": "DD01"}, "freq": 30, "dbgfilter": { "to": 2011, "years": [2015] },
   "signals": [
     {"id": "FRS_ODO_7E0", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "DD05"}, "freq": 10,
+  "signals": [
+    {"id": "FRS_EXT_TEMP", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Exterior ambient temperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "cmd": {"22": "F404"}, "freq": 1, "dbgfilter": { "to": 2007, "years": [2010] },
   "signals": [
@@ -677,6 +705,10 @@
   "signals": [
     {"id": "FRS_HVBAT_SOC", "path": "Battery", "fmt": { "len": 16, "max": 100, "div": 500, "unit": "percent" }, "name": "HV battery charge", "suggestedMetric": "stateOfCharge"}
   ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "4807"}, "freq": 5,
+  "signals": [
+    {"id": "FRS_CONTACTOR_V_TOT", "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "volts" }, "name": "Contactor voltage total"}
+  ]},
 { "hdr": "7E4", "rax": "7EC", "cmd": {"22": "4808"}, "freq": 5, "dbgfilter": { "to": 2017 },
   "signals": [
     {"id": "FRS_HVBAT_T_MAX", "path": "Battery", "fmt": {           "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "HV battery temperature, maximum"},
@@ -694,6 +726,11 @@
 { "hdr": "7E4", "rax": "7EC", "cmd": {"22": "4840"}, "freq": 5, "dbgfilter": { "to": 2017 },
   "signals": [
     {"id": "FRS_HVBAT_MIN_MOD_V", "path": "Battery", "fmt": { "len": 16, "max": 65.535, "div": 1000, "unit": "volts" }, "name": "HV battery minimum module voltage"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "4849"}, "freq": 5,
+  "signals": [
+    {"id": "FRS_LPACK_COOL_IN_T",  "path": "Battery", "fmt": {          "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Lower pack coolant inlet temp"},
+    {"id": "FRS_LPACK_COOL_OUT_T", "path": "Battery", "fmt": {"bix": 8, "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Lower pack coolant outlet temp"}
   ]}
 ]
 }
